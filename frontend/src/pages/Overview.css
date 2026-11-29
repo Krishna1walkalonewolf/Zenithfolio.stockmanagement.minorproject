@@ -1,0 +1,165 @@
+.overview-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  transition: all 0.2s;
+}
+
+.btn-secondary {
+  border-color: var(--border-color);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.btn-primary {
+  background: rgba(0, 255, 163, 0.1);
+  color: var(--accent-neon);
+  border-color: rgba(0, 255, 163, 0.2);
+}
+.btn-primary:hover {
+  background: rgba(0, 255, 163, 0.15);
+}
+
+.market-conditions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.market-conditions.bearish {
+  border-color: rgba(255, 77, 77, 0.2);
+}
+
+.market-conditions h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+}
+
+.market-conditions p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.icon-red { color: var(--red-loss); }
+.text-red { color: var(--red-loss); }
+.icon-green { color: var(--accent-neon); }
+.text-green { color: var(--accent-neon); }
+.flex-center { display: flex; align-items: center; gap: 4px; }
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-4-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.asset-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.asset-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.section-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  margin-top: 16px;
+}
+
+.coin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-top h4 { margin: 0 0 4px 0; font-size: 18px; }
+.coin-name { font-size: 12px; color: var(--text-muted); }
+
+.badge {
+  background: rgba(255, 77, 77, 0.1);
+  color: var(--red-loss);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 77, 77, 0.2);
+}
+
+.price-info h2 { margin: 0 0 8px 0; font-size: 26px; font-weight: 600; letter-spacing: 0.5px; }
+.price-info span { font-size: 13px; font-family: monospace; font-weight: 600; }
