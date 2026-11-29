@@ -548,7 +548,17 @@ def compare_models(symbol: str):
         xgb_proj = scaler.inverse_transform(np.array(xgb_predictions).reshape(-1, 1)).flatten().tolist()
         
         # --- SENTIMENT ---
-        news = ticker.news
+        try:
+            news = ticker.news
+        except Exception:
+            news = []
+        if not news:
+            try:
+                s_url = f"https://query2.finance.yahoo.com/v1/finance/search?q={symbol}&quotesCount=0&newsCount=5"
+                s_res = requests.get(s_url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=5)
+                news = s_res.json().get('news', [])
+            except Exception:
+                news = []
         headlines = []
         overall_polarity = 0.0
         

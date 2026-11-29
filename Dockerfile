@@ -1,5 +1,11 @@
 FROM python:3.11-slim
 
+ENV OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    MALLOC_ARENA_MAX=2 \
+    PYTHONUNBUFFERED=1
+
 RUN useradd -m -u 1000 user
 WORKDIR /app
 
@@ -14,4 +20,4 @@ COPY --chown=user:user backend/ .
 USER user
 EXPOSE 7860
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860}"]
