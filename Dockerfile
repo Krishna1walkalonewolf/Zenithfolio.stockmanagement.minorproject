@@ -6,7 +6,7 @@ ENV OMP_NUM_THREADS=1 \
     MALLOC_ARENA_MAX=2 \
     PYTHONUNBUFFERED=1
 
-RUN useradd -m -u 1000 user
+RUN useradd -m -u 1000 user && mkdir -p /app && chown -R user:user /app
 WORKDIR /app
 
 RUN pip install --no-cache-dir --upgrade pip && \
